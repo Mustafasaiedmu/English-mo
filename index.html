@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lingual – English A1 to B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#090910;color:#e2ddd6;min-height:100vh;overflow-x:hidden}
+:root{
+  --gold:#f5c842;--gold2:#e8a820;
+  --green:#4ade80;--blue:#60a5fa;--amber:#f59e0b;--purple:#c084fc;
+  --card:#12121c;--border:rgba(255,255,255,0.07);
+  --a1:#4ade80;--a2:#60a5fa;--b1:#f59e0b;--b2:#c084fc;
+}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif}
+button{cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .18s ease}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+a{text-decoration:none;color:inherit}
+
+/* ── VIEWS ── */
+.view{display:none;animation:fadeUp .4s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+#nav{position:sticky;top:0;z-index:200;background:rgba(9,9,16,.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;
+  justify-content:space-between;padding:13px 28px;display:none}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);font-weight:900;cursor:pointer}
+.nav-links{display:flex;gap:6px}
+.nav-btn{background:none;color:#999;font-size:13px;font-weight:600;padding:7px 14px;border-radius:20px;transition:all .18s}
+.nav-btn:hover,.nav-btn.active{background:rgba(245,200,66,.12);color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.pill-xp{background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.25);color:var(--purple)}
+.pill-streak{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:var(--amber)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#000}
+
+/* ── NOTIFICATION ── */
+#notif{position:fixed;top:18px;right:18px;z-index:9999;background:#054530;
+  border:1px solid #34d399;color:#fff;padding:12px 20px;border-radius:10px;
+  font-size:14px;font-weight:600;display:none;animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(80px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ── CONTAINERS ── */
+.container{max-width:1100px;margin:0 auto;padding:32px 20px}
+.container-sm{max-width:760px;margin:0 auto;padding:32px 20px}
+
+/* ── HOME ── */
+#home{background:radial-gradient(ellipse at 50% -5%,rgba(245,200,66,.13) 0%,transparent 65%)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:60px 24px}
+.hero-badge{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  font-weight:700;margin-bottom:22px;opacity:.85}
+.hero-title{font-size:clamp(46px,8vw,90px);font-weight:900;line-height:1.0;
+  letter-spacing:-.02em;margin-bottom:24px}
+.hero-title span{color:var(--gold);font-style:italic}
+.hero-sub{font-size:17px;color:#aaa;max-width:510px;margin:0 auto 42px;line-height:1.75}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:72px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+  border-radius:50px;padding:16px 42px;font-size:15px;font-weight:800;
+  letter-spacing:.02em;box-shadow:0 6px 28px rgba(245,200,66,.3)}
+.btn-secondary{background:rgba(255,255,255,.07);color:#ddd;border-radius:50px;
+  padding:16px 36px;font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.12)}
+.level-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:80px}
+.level-card-home{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:22px 28px;text-align:center;min-width:170px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.level-card-home:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px;width:100%}
+.feat-card{background:#0f0f18;border:1px solid var(--border);border-radius:14px;padding:22px;text-align:left}
+.feat-icon{font-size:28px;margin-bottom:12px}
+.feat-title{font-size:15px;font-weight:700;margin-bottom:6px;font-family:'Playfair Display',serif}
+.feat-desc{font-size:13px;color:#777;line-height:1.6}
+
+/* ── LOGIN ── */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,.08) 0%,transparent 60%)}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:36px;width:100%;max-width:420px}
+.login-logo{font-size:34px;color:var(--gold);text-align:center;margin-bottom:6px;font-weight:900}
+.login-sub{text-align:center;color:#888;font-size:14px;margin-bottom:28px}
+label{font-size:11px;color:#aaa;letter-spacing:.07em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:6px}
+input[type=text],input[type=email]{width:100%;background:#1a1b25;border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;padding:13px 16px;color:#e2ddd6;font-size:15px;font-family:'Inter',sans-serif;
+  outline:none;transition:border .18s,box-shadow .18s;margin-bottom:16px}
+input:focus{border-color:rgba(245,200,66,.5);box-shadow:0 0 0 3px rgba(245,200,66,.1)}
+.btn-login{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+  border-radius:10px;padding:14px;font-size:15px;font-weight:800;margin-top:6px}
+.login-note{text-align:center;color:#555;font-size:12px;margin-top:14px}
+
+/* ── DASHBOARD ── */
+.dash-hero{background:linear-gradient(135deg,#1a1208,#201608);border:1px solid rgba(245,200,66,.15);
+  border-radius:20px;padding:30px 34px;margin-bottom:24px;position:relative;overflow:hidden}
+.dash-hero::after{content:'📖';position:absolute;right:-10px;top:-10px;font-size:120px;opacity:.04}
+.dash-hero h2{font-size:26px;font-weight:900}
+.dash-hero p{color:#aaa;margin-top:6px;font-size:15px}
+.prog-bar-wrap{margin-top:20px;background:rgba(0,0,0,.3);border-radius:8px;height:10px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--gold),#f97316);border-radius:8px;transition:width 1s ease}
+.prog-labels{display:flex;justify-content:space-between;margin-top:6px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
+.stat-icon{font-size:28px;margin-bottom:8px}
+.stat-val{font-size:28px;font-weight:700;font-family:'Playfair Display',serif}
+.stat-lbl{font-size:12px;color:#888;margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.panel h3{font-size:17px;font-weight:700;margin-bottom:16px}
+.lv-row{padding:13px 15px;background:rgba(255,255,255,.02);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:10px;cursor:pointer;transition:background .18s}
+.lv-row:hover{background:rgba(255,255,255,.05)}
+.mini-bar{background:rgba(255,255,255,.06);border-radius:4px;height:5px;overflow:hidden;margin-top:7px}
+.mini-bar-inner{height:100%;border-radius:4px;transition:width .8s ease}
+.badge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge-item{padding:12px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--border)}
+.badge-item.earned{background:rgba(245,200,66,.07);border-color:rgba(245,200,66,.2)}
+.badge-name{font-size:11px;font-weight:700;margin-top:4px}
+.badge-desc{font-size:10px;color:#666;margin-top:2px;line-height:1.3}
+
+/* ── COURSE ── */
+.level-tabs{display:flex;gap:8px;margin-bottom:26px;overflow-x:auto;padding-bottom:4px}
+.tab-btn{padding:9px 22px;border-radius:30px;font-size:13px;font-weight:700;white-space:nowrap;transition:all .18s}
+.level-hero{border-radius:20px;padding:28px 32px;margin-bottom:28px}
+.modules-wrap{}
+.module-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.module-title h3{font-size:20px;font-weight:700}
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:28px}
+.lesson-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.lesson-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.4)}
+.lesson-card.done{border-color:rgba(74,222,128,.25);background:rgba(5,46,22,.4)}
+.lesson-num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#666}
+.lesson-num.done{background:var(--green);color:#000}
+.lesson-xp{font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px}
+.lesson-title{font-size:16px;font-weight:700;margin:10px 0 3px;font-family:'Playfair Display',serif}
+.lesson-dur{font-size:12px;color:#888;margin-bottom:14px}
+.lesson-btns{display:flex;gap:8px}
+.btn-study{flex:1;border-radius:8px;padding:9px;font-size:12px;font-weight:700}
+.btn-quiz-sm{flex:1;background:rgba(255,255,255,.06);color:#ccc;border-radius:8px;padding:9px;
+  font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.1)}
+
+/* ── LESSON ── */
+.lesson-header{background:linear-gradient(135deg,#1a1208,#221808);padding:28px 32px;
+  border-bottom:1px solid var(--border);border-radius:20px 20px 0 0}
+.lesson-body{padding:32px;background:var(--card);border-radius:0 0 20px 20px}
+.section-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;margin-bottom:14px;font-family:'Playfair Display',serif}
+.example-box{padding:10px 16px;margin:7px 0;background:rgba(245,200,66,.06);
+  border:1px solid rgba(245,200,66,.15);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  font-style:italic;color:#fef3c7;font-size:14px}
+.grammar-box{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);
+  border-radius:10px;padding:16px;margin-bottom:12px;color:#93c5fd;font-size:14px;font-weight:600}
+.grammar-ex{padding:8px 14px;margin:5px 0;background:rgba(96,165,250,.04);
+  border:1px solid rgba(96,165,250,.1);border-radius:8px;color:#bfdbfe;font-size:13px}
+.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vocab-item{padding:12px 14px;background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.15);border-radius:10px}
+.vocab-word{font-size:15px;font-weight:700;color:var(--green);font-family:'Playfair Display',serif}
+.vocab-mean{font-size:12px;color:#888;margin-top:3px}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.skill-box{padding:16px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:12px}
+.skill-icon{font-size:22px;margin-bottom:8px}
+.skill-title{font-size:14px;font-weight:700;margin-bottom:6px;font-family:'Playfair Display',serif}
+.skill-text{font-size:13px;color:#888;line-height:1.6}
+.lesson-cta{display:flex;gap:12px;margin-top:28px}
+.btn-take-quiz{flex:1;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+  border-radius:12px;padding:16px;font-size:15px;font-weight:800}
+.btn-mark{background:rgba(255,255,255,.06);color:#ccc;border-radius:12px;padding:16px 22px;
+  font-size:14px;font-weight:600;border:1px solid var(--border)}
+.back-btn{background:none;color:#888;font-size:13px;margin-bottom:18px;padding:0}
+
+/* ── QUIZ ── */
+.quiz-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.quiz-header{background:linear-gradient(135deg,#1a0a2e,#0c1a3a);padding:24px 28px;border-bottom:1px solid var(--border)}
+.quiz-body{padding:28px}
+.q-block{margin-bottom:26px}
+.q-text{font-size:16px;font-weight:700;margin-bottom:14px;font-family:'Playfair Display',serif;color:#e2ddd6;line-height:1.5}
+.q-num{color:var(--purple)}
+.options-grid{display:grid;gap:8px}
+.opt-btn{padding:12px 16px;text-align:left;border-radius:10px;font-size:14px;
+  background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.08);color:#ccc;transition:all .15s}
+.opt-btn:hover{background:rgba(255,255,255,.07)}
+.opt-btn.selected{background:rgba(192,132,252,.15);border-color:var(--purple);color:#e9d5ff}
+.opt-letter{color:#666;margin-right:10px;font-weight:700}
+.opt-btn.selected .opt-letter{color:var(--purple)}
+.btn-submit{width:100%;background:linear-gradient(135deg,var(--purple),#a855f7);color:#fff;
+  border-radius:12px;padding:16px;font-size:15px;font-weight:700}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.result-center{text-align:center;padding:10px 0 20px}
+.result-emoji{font-size:64px;margin-bottom:14px}
+.result-pct{font-size:36px;font-weight:900;font-family:'Playfair Display',serif}
+.result-msg{color:#888;margin-top:8px;font-size:15px}
+.review-list{margin-top:22px;text-align:left}
+.review-item{padding:13px 16px;margin-bottom:9px;border-radius:10px}
+.review-item.correct{background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2)}
+.review-item.wrong{background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.2)}
+.review-q{font-size:13px;font-weight:600;color:#ddd;margin-bottom:5px}
+.review-ans{font-size:12px}
+.quiz-footer{display:flex;gap:12px;margin-top:22px}
+.btn-retry{flex:1;background:rgba(255,255,255,.06);color:#ccc;border-radius:12px;padding:14px;
+  font-size:14px;font-weight:600;border:1px solid var(--border)}
+.btn-back-courses{flex:2;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+  border-radius:12px;padding:14px;font-size:14px;font-weight:800}
+
+/* ── ROADMAP ── */
+.roadmap-line{position:absolute;left:90px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.05)}
+.rm-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:14px}
+.rm-week{width:80px;text-align:right;padding-top:13px;font-size:12px;color:#555;white-space:nowrap}
+.rm-dot{width:20px;height:20px;border-radius:50%;margin-top:10px;flex-shrink:0;z-index:1;border:3px solid transparent}
+.rm-card{flex:1;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.rm-card.milestone{border-width:1.5px}
+.rm-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rm-lvl{font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px}
+.rm-focus{font-size:14px;color:#ddd}
+.rm-milestone{margin-top:8px;padding:8px 12px;border-radius:8px;display:inline-block;font-size:13px;font-weight:700}
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.info-card h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.info-list-item{display:flex;gap:8px;margin-bottom:7px}
+.info-bullet{color:var(--gold);font-size:12px;margin-top:2px}
+.info-text{font-size:13px;color:#aaa;line-height:1.5}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .vocab-grid{grid-template-columns:1fr}
+  .skill-grid{grid-template-columns:1fr}
+  .info-cards{grid-template-columns:1fr}
+  #nav{padding:12px 14px}
+  .container{padding:20px 14px}
+  .lesson-body{padding:20px}
+  .hero-title{font-size:42px}
+  .lessons-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .features-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div id="notif"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="showView('dashboard')">Lingual</div>
+  <div class="nav-links">
+    <button class="nav-btn" id="nb-dashboard" onclick="showView('dashboard')">Dashboard</button>
+    <button class="nav-btn" id="nb-course" onclick="showView('course')">Courses</button>
+    <button class="nav-btn" id="nb-roadmap" onclick="showView('roadmap')">Roadmap</button>
+  </div>
+  <div class="nav-right">
+    <div class="pill pill-streak" id="nav-streak">🔥 <span id="streak-val">3</span></div>
+    <div class="pill pill-xp" id="nav-xp">⚡ <span id="xp-val">0</span> XP</div>
+    <div class="avatar" id="nav-avatar">?</div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════ HOME ════════ -->
+<div id="home" class="view active">
+  <div class="hero">
+    <div class="hero-badge">CEFR A1 → B2 · 44 Weeks · Full Curriculum</div>
+    <h1 class="hero-title">Master English<br><span>from Zero</span><br>to Fluency</h1>
+    <p class="hero-sub">A structured, gamified learning system. Real lessons, smart quizzes, vocabulary builder, and progress tracking — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showView('login')">Start for Free →</button>
+      <button class="btn-secondary" onclick="showView('login')">See the Roadmap</button>
+    </div>
+
+    <div class="level-cards">
+      <div class="level-card-home" style="border-color:rgba(74,222,128,.2)">
+        <div style="font-size:30px;font-weight:900;color:var(--a1);font-family:'Playfair Display',serif">A1</div>
+        <div style="font-size:13px;color:#aaa;margin-top:4px">Beginner</div>
+        <div style="font-size:12px;color:#555;margin-top:5px">8 weeks</div>
+      </div>
+      <div class="level-card-home" style="border-color:rgba(96,165,250,.2)">
+        <div style="font-size:30px;font-weight:900;color:var(--a2);font-family:'Playfair Display',serif">A2</div>
+        <div style="font-size:13px;color:#aaa;margin-top:4px">Elementary</div>
+        <div style="font-size:12px;color:#555;margin-top:5px">10 weeks</div>
+      </div>
+      <div class="level-card-home" style="border-color:rgba(245,158,11,.2)">
+        <div style="font-size:30px;font-weight:900;color:var(--b1);font-family:'Playfair Display',serif">B1</div>
+        <div style="font-size:13px;color:#aaa;margin-top:4px">Intermediate</div>
+        <div style="font-size:12px;color:#555;margin-top:5px">12 weeks</div>
+      </div>
+      <div class="level-card-home" style="border-color:rgba(192,132,252,.2)">
+        <div style="font-size:30px;font-weight:900;color:var(--b2);font-family:'Playfair Display',serif">B2</div>
+        <div style="font-size:13px;color:#aaa;margin-top:4px">Upper Intermediate</div>
+        <div style="font-size:12px;color:#555;margin-top:5px">14 weeks</div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon">🎮</div><div class="feat-title">Gamified Learning</div><div class="feat-desc">XP points, streaks, and badges keep you motivated every single day.</div></div>
+      <div class="feat-card"><div class="feat-icon">📝</div><div class="feat-title">Smart Quizzes</div><div class="feat-desc">Test yourself after every lesson and get instant feedback with explanations.</div></div>
+      <div class="feat-card"><div class="feat-icon">📊</div><div class="feat-title">Track Progress</div><div class="feat-desc">Visual dashboard shows exactly where you are on your A1→B2 journey.</div></div>
+      <div class="feat-card"><div class="feat-icon">📖</div><div class="feat-title">Rich Content</div><div class="feat-desc">Grammar rules, vocabulary, speaking, writing and listening exercises per lesson.</div></div>
+      <div class="feat-card"><div class="feat-icon">🗺️</div><div class="feat-title">44-Week Roadmap</div><div class="feat-desc">Clear weekly plan with milestones, revision weeks, and level certificates.</div></div>
+      <div class="feat-card"><div class="feat-icon">📱</div><div class="feat-title">Mobile Ready</div><div class="feat-desc">Works perfectly on phone, tablet or desktop — learn anywhere, anytime.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ LOGIN ════════ -->
+<div id="login" class="view">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,.08) 0%,transparent 60%)">
+    <div style="width:100%;max-width:420px">
+      <div class="login-box">
+        <h1 class="login-logo">Lingual</h1>
+        <p class="login-sub">Your journey to English fluency begins here</p>
+        <label>Your Name</label>
+        <input type="text" id="inp-name" placeholder="e.g. Ahmed"/>
+        <label>Email Address</label>
+        <input type="email" id="inp-email" placeholder="e.g. ahmed@email.com"/>
+        <button class="btn-login" onclick="doLogin()">Start Learning →</button>
+        <p class="login-note">Demo mode — no real account required</p>
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button style="background:none;color:#888;font-size:13px" onclick="showView('home')">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ DASHBOARD ════════ -->
+<div id="dashboard" class="view">
+  <div class="container">
+    <div class="dash-hero">
+      <h2 id="dash-greeting">Welcome back! 👋</h2>
+      <p>Current level: <span id="dash-level" style="color:var(--gold);font-weight:700">A1 — Beginner</span></p>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="dash-prog" style="width:0%"></div></div>
+      <div class="prog-labels">
+        <span style="font-size:12px;color:#888" id="dash-prog-lbl">0/10 lessons complete</span>
+        <span style="font-size:12px;color:var(--gold);font-weight:700" id="dash-prog-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-val" id="stat-xp" style="color:var(--purple)">0</div><div class="stat-lbl">Total XP</div></div>
+      <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val" id="stat-streak" style="color:var(--amber)">3</div><div class="stat-lbl">Day Streak</div></div>
+      <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-val" id="stat-done" style="color:var(--blue)">0</div><div class="stat-lbl">Lessons Done</div></div>
+      <div class="stat-card"><div class="stat-icon">🏅</div><div class="stat-val" id="stat-badges" style="color:var(--green)">1</div><div class="stat-lbl">Badges</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Continue Learning</h3>
+        <div id="level-progress-rows"></div>
+      </div>
+      <div class="panel">
+        <h3>Achievements</h3>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ COURSE ════════ -->
+<div id="course" class="view">
+  <div class="container">
+    <div class="level-tabs" id="level-tabs"></div>
+    <div id="level-hero-section"></div>
+    <div id="modules-content"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ LESSON ════════ -->
+<div id="lesson" class="view">
+  <div class="container-sm">
+    <button class="back-btn" onclick="showView('course')">← Back to Courses</button>
+    <div id="lesson-content"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ QUIZ ════════ -->
+<div id="quiz" class="view">
+  <div class="container-sm">
+    <button class="back-btn" onclick="showView('course')">← Back</button>
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <div style="font-size:11px;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:4px">Quiz</div>
+        <h2 id="quiz-title" style="font-size:22px;font-weight:700"></h2>
+        <p id="quiz-meta" style="color:#888;font-size:13px;margin-top:4px"></p>
+      </div>
+      <div class="quiz-body" id="quiz-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ ROADMAP ════════ -->
+<div id="roadmap" class="view">
+  <div class="container">
+    <h1 style="font-size:32px;font-weight:900;margin-bottom:8px">Learning Roadmap</h1>
+    <p style="color:#888;margin-bottom:32px;font-size:15px">44 weeks · 5 days/week · 1–2 hours/day</p>
+
+    <div style="position:relative">
+      <div class="roadmap-line"></div>
+      <div id="roadmap-rows"></div>
+    </div>
+
+    <div class="info-cards" id="info-cards"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ JAVASCRIPT ═══════════ -->
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const CURRICULUM = {
+  A1:{color:"#4ade80",bg:"#052e16",label:"Beginner",weeks:"8 weeks",
+    desc:"Build your foundation. Learn to introduce yourself, count, and handle basic daily situations.",
+    modules:[
+      {id:"a1-m1",title:"Hello World",icon:"👋",lessons:[
+        {id:"a1-m1-l1",title:"Greetings & Introductions",xp:30,dur:"25 min",
+          explanation:"We use greetings to start a conversation. The most common ones are Hello, Hi, Good morning, Good afternoon, and Good evening. When we meet someone new, we introduce ourselves with 'My name is...' and ask 'What is your name?'",
+          examples:["Hello! My name is Sara. What is your name?","Good morning! How are you?","Nice to meet you, Tom! I am from Egypt."],
+          grammar:{rule:"My name is + [your name]. &nbsp; I am + [age / job / nationality].",
+            ex:["My name is Ali.","I am a student.","I am 25 years old.","She is from England."]},
+          vocab:[{w:"Hello / Hi",m:"A friendly greeting"},{w:"Goodbye",m:"What you say when leaving"},{w:"Please",m:"Used to make a polite request"},{w:"Thank you",m:"Expressing gratitude"},{w:"Sorry",m:"Expressing apology"}],
+          speaking:"Practice introducing yourself: say your name, age, and where you are from. Then ask your partner the same questions.",
+          writing:"Write 5 sentences introducing yourself. Include your name, age, country, job/study, and one hobby.",
+          listening:"Listen to two people meeting for the first time. Answer: What are their names? Where are they from?",
+          quiz:[
+            {q:"How do you greet someone in the morning?",opts:["Good night","Good morning","Goodbye","See you"],ans:1},
+            {q:"Which sentence is correct?",opts:["My name are Sara","My name is Sara","I name Sara","Name my Sara"],ans:1},
+            {q:"What do you say when leaving?",opts:["Hello","Please","Goodbye","Sorry"],ans:2},
+            {q:"Complete: 'Nice to ___ you!'",opts:["see","meet","know","find"],ans:1}
+          ]},
+        {id:"a1-m1-l2",title:"Numbers & Age",xp:25,dur:"20 min",
+          explanation:"Numbers help us count, tell the time, give phone numbers, and talk about age. Learn numbers 1–20 first, then 20–100. We say 'I am ... years old' to tell our age.",
+          examples:["I am twenty-two years old.","My phone number is 555-1234.","There are three apples on the table.","She is thirty-five years old."],
+          grammar:{rule:"I am + [number] + years old. &nbsp; How old are you?",
+            ex:["I am 18 years old.","She is 30 years old.","He is twelve years old."]},
+          vocab:[{w:"One / Two / Three",m:"Numbers 1, 2, 3"},{w:"Ten",m:"The number 10"},{w:"Twenty",m:"The number 20"},{w:"Age",m:"How old someone is"},{w:"Year",m:"12 months = 1 year"}],
+          speaking:"Ask and answer with a partner: 'How old are you?' and 'What is your phone number?'",
+          writing:"Write your personal details: your full name, age, phone number, and your house number.",
+          listening:"Listen carefully and write the numbers you hear spoken aloud.",
+          quiz:[
+            {q:"How do you write 15 in words?",opts:["Fifty","Five","Fifteen","Fiveteen"],ans:2},
+            {q:"Complete: 'How old ___ you?'",opts:["is","am","are","be"],ans:2},
+            {q:"What number comes after 9?",opts:["8","11","10","100"],ans:2},
+            {q:"'I am twenty years ___'",opts:["old","ago","since","back"],ans:0}
+          ]}
+      ]},
+      {id:"a1-m2",title:"Daily Life",icon:"🏠",lessons:[
+        {id:"a1-m2-l1",title:"Family Members",xp:30,dur:"25 min",
+          explanation:"Family words help you describe the people you live with and love. We use 'my' before family words to show they belong to us. For example: 'my mother', 'my brother'. Every family is different, but these are the most common words.",
+          examples:["This is my mother. Her name is Maria.","I have two brothers and one sister.","My father works at a hospital.","Her grandmother is 70 years old."],
+          grammar:{rule:"Possessive adjectives: my · your · his · her · our · their",
+            ex:["My brother is tall.","Her mother is a teacher.","Their house is big.","His father is a doctor."]},
+          vocab:[{w:"Mother / Father",m:"Your parents"},{w:"Brother / Sister",m:"Your siblings"},{w:"Grandmother",m:"Your parent's mother"},{w:"Son / Daughter",m:"Your children"},{w:"Family",m:"All your relatives together"}],
+          speaking:"Describe your family to a partner. Say names, ages, and what jobs they do.",
+          writing:"Draw a simple family tree and write one sentence about each person in it.",
+          listening:"Listen to someone describe their family and fill in the missing information about each member.",
+          quiz:[
+            {q:"Your mother's mother is your:",opts:["Aunt","Sister","Grandmother","Cousin"],ans:2},
+            {q:"Complete: '___ father is a doctor.' (about a girl)",opts:["My","His","Her","Our"],ans:2},
+            {q:"What does 'sibling' mean?",opts:["Parent","Friend","Brother or Sister","Teacher"],ans:2},
+            {q:"'I have ___ brother.' (only one)",opts:["a","an","the","some"],ans:0}
+          ]},
+        {id:"a1-m2-l2",title:"Colors & Clothes",xp:28,dur:"20 min",
+          explanation:"Colors and clothes are basic vocabulary for everyday life. We use adjectives BEFORE nouns in English: 'a red shirt', 'blue shoes'. Colors describe what things look like.",
+          examples:["I am wearing a blue shirt and black trousers.","Her dress is beautiful — it is red and white.","He has a green bag and yellow shoes.","What color is your car?"],
+          grammar:{rule:"Color adjective BEFORE noun: a red car · blue eyes · the green bag",
+            ex:["She is wearing a white dress.","He has brown eyes.","My car is dark blue."]},
+          vocab:[{w:"Red / Blue / Green",m:"Primary colors"},{w:"Black / White",m:"Dark and light colors"},{w:"Shirt / Dress / Trousers",m:"Common clothing items"},{w:"Wearing",m:"Having clothes on your body"},{w:"Beautiful / Ugly",m:"Adjectives to describe appearance"}],
+          speaking:"Describe what you are wearing today. Use colors and clothing words.",
+          writing:"Write a short paragraph describing a person's outfit. Use at least 5 colors.",
+          listening:"Listen to someone describe their outfit and draw what they describe.",
+          quiz:[
+            {q:"Where does the color go in English?",opts:["After the noun","Before the noun","It doesn't matter","At the end of sentence"],ans:1},
+            {q:"Which is correct?",opts:["a shirt blue","a blue shirt","blue a shirt","shirt a blue"],ans:1},
+            {q:"What do you call the clothes on your lower body?",opts:["Shirt","Hat","Trousers","Jacket"],ans:2},
+            {q:"Complete: 'She is ___ a red dress.'",opts:["having","putting","wearing","doing"],ans:2}
+          ]}
+      ]}
+    ]},
+  A2:{color:"#60a5fa",bg:"#0c1a3a",label:"Elementary",weeks:"10 weeks",
+    desc:"Expand your vocabulary. Talk about routines, food, travel, and simple past experiences.",
+    modules:[
+      {id:"a2-m1",title:"My Routine",icon:"⏰",lessons:[
+        {id:"a2-m1-l1",title:"Daily Routines",xp:40,dur:"30 min",
+          explanation:"We use the Present Simple tense to talk about things we do regularly — our habits and routines. Time expressions like 'every day', 'in the morning', and 'at night' are very useful. Frequency adverbs (always, usually, often, sometimes, rarely, never) tell us HOW OFTEN we do something.",
+          examples:["I usually wake up at 7 o'clock.","She always has coffee in the morning.","We sometimes eat dinner at a restaurant.","He never watches TV before work."],
+          grammar:{rule:"Subject + verb (+s for he/she/it) &nbsp;→&nbsp; I eat · She eats · They go · He goes",
+            ex:["I wake up at 7 AM.","He reads the news every morning.","Do you exercise daily?","She doesn't eat breakfast."]},
+          vocab:[{w:"Wake up",m:"To stop sleeping"},{w:"Commute",m:"To travel to work or school regularly"},{w:"Schedule",m:"A plan of what you do and when"},{w:"Always / Never",m:"Frequency adverbs: 100% and 0%"},{w:"Routine",m:"A regular series of actions you repeat"}],
+          speaking:"Describe your complete morning routine to a partner. Use at least 6 sentences with time expressions (at 7am, after breakfast, etc.)",
+          writing:"Write a full paragraph about your typical Tuesday. Describe what you do in the morning, afternoon, and evening.",
+          listening:"Listen to two people comparing their daily routines. Note 3 differences between them.",
+          quiz:[
+            {q:"Which sentence uses Present Simple correctly?",opts:["She go to school.","She goes to school.","She going to school.","She is go to school."],ans:1},
+            {q:"'___ often go to the gym.' (first person singular)",opts:["He","She","I","They"],ans:2},
+            {q:"What is the opposite of 'always'?",opts:["Sometimes","Often","Usually","Never"],ans:3},
+            {q:"'Does he ___ coffee every morning?'",opts:["drink","drinks","drinking","drank"],ans:0}
+          ]},
+        {id:"a2-m1-l2",title:"Telling the Time",xp:35,dur:"25 min",
+          explanation:"Telling the time in English uses 'o'clock', 'half past', 'quarter past', and 'quarter to'. We also use AM (before noon) and PM (after noon). The 24-hour clock is used in formal situations and timetables.",
+          examples:["It is three o'clock.","The meeting is at half past two.","My alarm goes off at quarter to seven.","The train leaves at 14:30."],
+          grammar:{rule:"It is + [time]. &nbsp; At + [time] (for scheduled events)",
+            ex:["It is 9 o'clock.","At half past 6, I eat breakfast.","Quarter past 3 = 3:15","Quarter to 4 = 3:45"]},
+          vocab:[{w:"O'clock",m:"Exactly on the hour (3:00)"},{w:"Half past",m:"30 minutes after the hour"},{w:"Quarter past/to",m:"15 minutes after/before the hour"},{w:"AM / PM",m:"Before noon / after noon"},{w:"Timetable",m:"A schedule showing departure/arrival times"}],
+          speaking:"Ask and answer: 'What time do you wake up / have lunch / go to bed?'",
+          writing:"Write your daily schedule using times. Include at least 8 activities.",
+          listening:"Listen to an announcement at a train station and write down the departure times.",
+          quiz:[
+            {q:"What does 'half past 3' mean?",opts:["3:00","3:15","3:30","3:45"],ans:2},
+            {q:"Which is correct for 7:45?",opts:["Quarter past 7","Quarter to 8","Half past 7","7 o'clock"],ans:1},
+            {q:"AM refers to:",opts:["After midnight only","Before noon","After noon","After midday"],ans:1},
+            {q:"'The meeting ___ at 9 o'clock.'",opts:["am","is","are","do"],ans:1}
+          ]}
+      ]},
+      {id:"a2-m2",title:"Food & Shopping",icon:"🛒",lessons:[
+        {id:"a2-m2-l1",title:"At the Restaurant",xp:35,dur:"25 min",
+          explanation:"When eating out, you need to order food, ask about the menu, and pay the bill. In English, we use 'I would like' to order politely — this is much more polite than just saying 'I want'. We also use 'Could I have...' and 'Can I get...'",
+          examples:["I would like a cup of coffee, please.","Could I have the menu?","I'll have the pasta and a green salad.","The bill, please. How much is it?"],
+          grammar:{rule:"Would like = polite want &nbsp;|&nbsp; I'd like = I would like (contracted)",
+            ex:["I'd like a table for two.","Would you like anything to drink?","She'd like the pasta, please.","Could we have the bill?"]},
+          vocab:[{w:"Menu",m:"A list of food and drinks available"},{w:"Order",m:"To choose and ask for food/drink"},{w:"Bill / Check",m:"The paper showing what you owe"},{w:"Starter / Main / Dessert",m:"The three courses of a full meal"},{w:"Reservation",m:"Booking a table in advance by phone/online"}],
+          speaking:"Role-play with a partner: one person is the waiter, one is the customer. Order a full 3-course meal.",
+          writing:"Write a complete dialogue (8–10 lines) between a waiter and a customer ordering lunch.",
+          listening:"Listen to a restaurant conversation. What did each person order? Was everyone happy?",
+          quiz:[
+            {q:"Which is the most polite way to order?",opts:["Give me water.","Water.","I want water.","I'd like some water, please."],ans:3},
+            {q:"What is a 'reservation'?",opts:["A menu item","Booking a table in advance","The bill","A dessert"],ans:1},
+            {q:"Complete: '___ you like some dessert?'",opts:["Do","Would","Are","Have"],ans:1},
+            {q:"What course comes LAST in a meal?",opts:["Starter","Main course","Dessert","Bread"],ans:2}
+          ]}
+      ]}
+    ]},
+  B1:{color:"#f59e0b",bg:"#1c1004",label:"Intermediate",weeks:"12 weeks",
+    desc:"Express opinions, handle complex situations, and discuss work, travel, and social topics with confidence.",
+    modules:[
+      {id:"b1-m1",title:"Work & Career",icon:"💼",lessons:[
+        {id:"b1-m1-l1",title:"Job Interviews",xp:50,dur:"35 min",
+          explanation:"Job interviews require formal language, the ability to describe your past experience confidently, and showing genuine enthusiasm for the role. Use the Present Perfect to talk about your experience in general, and the Past Simple for specific events with a time reference.",
+          examples:["I have worked in marketing for five years.","In my last role, I led a team of eight people and exceeded our targets by 20%.","I am particularly interested in this position because it aligns with my long-term goals."],
+          grammar:{rule:"Present Perfect: have/has + past participle (experience in general) &nbsp;|&nbsp; Past Simple: verb+ed (specific past time)",
+            ex:["I have managed international projects. (general experience)","Last year, I completed an MBA. (specific time)","Have you ever worked abroad? (general question)"]},
+          vocab:[{w:"CV / Résumé",m:"A document summarizing your education and work history"},{w:"Strengths / Weaknesses",m:"Positive and negative aspects of your skills"},{w:"Motivated",m:"Having a strong drive and reason to succeed"},{w:"Collaborate",m:"To work jointly with others toward a shared goal"},{w:"Deadline",m:"The latest acceptable time to complete something"}],
+          speaking:"Practice answering these interview questions: (1) Tell me about yourself. (2) What are your greatest strengths? (3) Where do you see yourself in 5 years?",
+          writing:"Write a formal cover letter for a job you would like. Use Present Perfect to describe your experience and show enthusiasm.",
+          listening:"Listen to a full job interview recording. What position is it for? What experience does the candidate have? Was the interview successful?",
+          quiz:[
+            {q:"Which uses Present Perfect correctly?",opts:["I work here since 2020.","I have worked here since 2020.","I worked here since 2020.","I am working here since 2020."],ans:1},
+            {q:"What is a 'CV' / résumé?",opts:["A type of interview","A document of your work experience","A job offer letter","Your monthly salary"],ans:1},
+            {q:"Best answer to 'What is your greatest weakness?'",opts:["I have no weaknesses.","I sometimes work too slowly but I'm actively improving.","I don't know.","I prefer not to answer."],ans:1},
+            {q:"'I ___ three projects last quarter.' (specific past time)",opts:["have completed","am completing","completed","complete"],ans:2}
+          ]},
+        {id:"b1-m1-l2",title:"Writing Professional Emails",xp:45,dur:"30 min",
+          explanation:"Professional emails follow a clear structure. They are formal, concise, and polite. The subject line must clearly summarize the purpose. We open with 'Dear Mr./Ms. [name]' and close with 'Kind regards' or 'Best regards'. Avoid contractions and informal language.",
+          examples:["Dear Ms. Johnson, I am writing to enquire about the marketing position advertised on your website.","Please find attached my CV and cover letter for your consideration.","I look forward to hearing from you. Kind regards, Ahmed Hassan"],
+          grammar:{rule:"Formal language: avoid 'don't' → use 'do not' | avoid 'want' → use 'would like to' | avoid 'get' → use 'receive'",
+            ex:["I am writing to → (NOT: I'm writing to)","Could you please send → (NOT: Can you send)","I would like to enquire → (NOT: I want to ask)"]},
+          vocab:[{w:"Enquire",m:"To formally ask for information"},{w:"Regarding",m:"Concerning / about (formal)"},{w:"Attached",m:"A file included with the email"},{w:"Look forward to",m:"To anticipate something positive"},{w:"Kind regards",m:"A formal email closing phrase"}],
+          speaking:"Practice saying your email aloud. Check that it sounds professional and clear.",
+          writing:"Write a formal email to a company requesting information about a job vacancy. Use correct opening, body, and closing.",
+          listening:"Listen to someone dictating a professional email. Write it down accurately.",
+          quiz:[
+            {q:"What is the correct formal opening?",opts:["Hey John!","Hi there,","Dear Mr. Ahmed,","Hello friend,"],ans:2},
+            {q:"Which is the correct formal closing?",opts:["Bye!","See you!","Kind regards,","Cheers,"],ans:2},
+            {q:"'I ___ to inform you that the meeting is postponed.' (formal)",opts:["want","am writing","write","wrote"],ans:1},
+            {q:"What does 'Please find attached' mean?",opts:["I lost a file","There is a file included in this email","Please search for a file","I will send a file later"],ans:1}
+          ]}
+      ]},
+      {id:"b1-m2",title:"Travel & Culture",icon:"✈️",lessons:[
+        {id:"b1-m2-l1",title:"Planning a Trip",xp:45,dur:"30 min",
+          explanation:"When planning travel, you need to make arrangements, compare options, and handle unexpected problems. We use 'going to' for plans we have already decided, 'will' for spontaneous decisions or predictions, and the Present Continuous for fixed arrangements.",
+          examples:["I'm going to visit Japan next spring. (decided plan)","I'll book the hotel tonight. (spontaneous decision)","If the flight is cancelled, I'll find another one.","We're flying to Dubai on Friday. (fixed arrangement)"],
+          grammar:{rule:"Going to = planned intention &nbsp;|&nbsp; Will = spontaneous / prediction &nbsp;|&nbsp; Present Continuous = fixed arrangement",
+            ex:["I'm going to pack tonight. (planned)","I'll help you with that! (spontaneous)","We're staying at the Hilton. (arrangement)"]},
+          vocab:[{w:"Itinerary",m:"A detailed plan of where you'll go and when"},{w:"Accommodation",m:"A place to sleep/stay during travel"},{w:"Budget",m:"The amount of money you plan to spend"},{w:"Transit visa",m:"Permission to pass through a country briefly"},{w:"Jet lag",m:"Tiredness and disorientation from crossing time zones"}],
+          speaking:"Plan a 3-day trip to any city in the world. Present your plan to the class using future forms.",
+          writing:"Write a formal email to a hotel requesting a specific room type, dates, and any special requirements.",
+          listening:"Listen to a travel podcast episode about a city. Note 5 recommended activities and 2 practical tips.",
+          quiz:[
+            {q:"Which shows a planned future action?",opts:["I will maybe go.","I am going to visit Rome next month.","I visit Rome.","I visited Rome."],ans:1},
+            {q:"What is 'jet lag'?",opts:["A heavy suitcase","Travel sickness on a plane","Tiredness from crossing time zones","A type of budget flight"],ans:2},
+            {q:"You spontaneously offer to carry someone's bag. Which form?",opts:["I'm going to help.","I help.","I'll help!","I helped."],ans:2},
+            {q:"An 'itinerary' is:",opts:["A type of passport","A detailed travel plan","An entry visa","A tourist map"],ans:1}
+          ]}
+      ]}
+    ]},
+  B2:{color:"#c084fc",bg:"#1a0a2e",label:"Upper Intermediate",weeks:"14 weeks",
+    desc:"Master complex grammar, write essays, understand native speakers, and discuss abstract topics with sophistication.",
+    modules:[
+      {id:"b2-m1",title:"Critical Thinking",icon:"🧠",lessons:[
+        {id:"b2-m1-l1",title:"Expressing Complex Opinions",xp:70,dur:"40 min",
+          explanation:"At B2 level, you can discuss abstract topics, express nuanced opinions, and construct logical arguments. Sophisticated English uses 'hedging language' — phrases that show your opinion is not absolute and that you acknowledge complexity. This is a mark of advanced English communication.",
+          examples:["It could be argued that social media has fundamentally altered human communication.","While I acknowledge the economic benefits, the environmental cost is arguably too high to ignore.","Research suggests that, on balance, remote work tends to increase overall productivity."],
+          grammar:{rule:"Hedging phrases: 'It could be argued that...' · 'Research suggests...' · 'There is evidence to suggest...' · 'On balance...' · 'Arguably...'",
+            ex:["It could be argued that technology is reshaping education.","This would suggest that greater investment is needed.","Arguably, the policy has had only limited success so far.","On balance, the benefits appear to outweigh the drawbacks."]},
+          vocab:[{w:"Nuanced",m:"Having subtle and important distinctions; not simply black or white"},{w:"Arguably",m:"Used to introduce a claim that is debatable but defensible"},{w:"Counterargument",m:"A reason or point that opposes your main argument"},{w:"Substantiate",m:"To support a claim with solid evidence"},{w:"Implications",m:"The possible consequences or deeper effects of something"}],
+          speaking:"Structured debate: 'Social media does more harm than good.' Prepare arguments for AND against. Defend each side for 2 minutes.",
+          writing:"Write a balanced 250-word essay: 'Should university education be free?' Include an introduction, two body paragraphs (one for, one against), and a conclusion with your final position.",
+          listening:"Watch or listen to a TED Talk of your choice. Identify: the main argument, two supporting points, and the speaker's conclusion.",
+          quiz:[
+            {q:"Which sentence uses hedging correctly?",opts:["Technology is definitely ruining society.","It could be argued that technology presents certain social challenges.","Technology is bad. Everyone knows this.","All experts agree technology is terrible."],ans:1},
+            {q:"What does 'nuanced' mean?",opts:["Very loud and clear","Extremely simple","Having subtle and important distinctions","Completely obvious"],ans:2},
+            {q:"A 'counterargument' is:",opts:["Strong proof of your opinion","An argument that opposes your position","A restatement of your main idea","An introduction to your essay"],ans:1},
+            {q:"The best opening line for a formal essay:",opts:["So, today I want to talk about education...","This essay examines the extent to which free education benefits society.","I think university should be free because...","Did you know university is expensive?"],ans:1}
+          ]},
+        {id:"b2-m1-l2",title:"Advanced Conditionals",xp:65,dur:"38 min",
+          explanation:"English has four main conditional structures, each expressing a different level of reality or possibility. At B2, you should master all four and mix them for sophisticated expression. You can also use 'unless', 'provided that', 'as long as', and 'supposing' to replace 'if'.",
+          examples:["If I had studied harder, I would have passed the exam. (3rd conditional — past regret)","If I were you, I would apply for that job immediately. (2nd conditional — advice)","Unless you leave now, you'll miss the train. (unless = if not)","Provided that you work hard, you will succeed."],
+          grammar:{rule:"0: If + present, present (fact) · 1st: If + present, will · 2nd: If + past, would · 3rd: If + past perfect, would have",
+            ex:["0: If you heat ice, it melts.","1st: If it rains, I will stay home.","2nd: If I were rich, I would travel.","3rd: If she had called, I would have answered."]},
+          vocab:[{w:"Hypothetical",m:"Imaginary or not real; based on a supposition"},{w:"Regret",m:"A feeling of sadness about a past mistake or missed opportunity"},{w:"Unless",m:"Except if; if not"},{w:"Provided that",m:"On the condition that"},{w:"Consequence",m:"A result or effect of an action"}],
+          speaking:"Discuss with a partner: 'If you could change one thing about your education, what would it be?' Use all four conditional forms in your conversation.",
+          writing:"Write a short story (150 words) using at least three different conditional structures. Underline each conditional.",
+          listening:"Listen to a radio debate. Identify all conditional sentences used by the speakers and classify them.",
+          quiz:[
+            {q:"Which is a 3rd conditional?",opts:["If it rains, I will stay home.","If I were rich, I would travel.","If she had called, I would have answered.","If you heat water, it boils."],ans:2},
+            {q:"'Unless you hurry, ___ miss the bus.'",opts:["you","you'll","you'd","you've"],ans:1},
+            {q:"2nd conditional is used for:",opts:["Real future possibilities","Imaginary / unreal present situations","General scientific facts","Past completed actions"],ans:1},
+            {q:"'Provided that you study, ___' — which is correct?",opts:["you passed","you will pass","you would pass","you had passed"],ans:1}
+          ]}
+      ]},
+      {id:"b2-m2",title:"Academic English",icon:"📚",lessons:[
+        {id:"b2-m2-l1",title:"Writing Formal Reports",xp:75,dur:"45 min",
+          explanation:"Formal reports are objective, structured documents used in academic and professional contexts. They use the passive voice to shift focus from the writer to the findings. They avoid personal pronouns ('I', 'we') and use nominalisation — turning verbs and adjectives into nouns — to create a formal register.",
+          examples:["The survey was conducted among 500 participants across three cities.","A significant increase in productivity was observed following the introduction of flexible working.","It is recommended that further research be carried out to confirm these preliminary findings."],
+          grammar:{rule:"Passive voice: Object + be + past participle (focus on action, not actor) &nbsp;|&nbsp; Nominalisation: improve → improvement · analyse → analysis",
+            ex:["The data was collected over a six-month period.","An improvement in results was noted.","It was found that... (instead of 'I found that...')","The analysis revealed..."]},
+          vocab:[{w:"Objective",m:"Not influenced by personal opinion or feelings"},{w:"Findings",m:"The specific results discovered in a study"},{w:"Methodology",m:"The systematic process used to conduct a study"},{w:"Recommendation",m:"A formal suggestion for future action"},{w:"Nominalisation",m:"Converting a verb or adjective into a noun form"}],
+          speaking:"Present a 3-minute summary of a mock research report. No reading from notes — speak naturally using formal language.",
+          writing:"Write a 300-word formal report on the topic: 'The impact of smartphones on student learning.' Use headings: Introduction, Findings, Conclusions, Recommendations.",
+          listening:"Listen to a 5-minute academic lecture extract. Take structured notes using the Cornell note-taking method.",
+          quiz:[
+            {q:"Which is correct passive voice?",opts:["They collected the data.","The data collected.","The data was collected.","Data is collect."],ans:2},
+            {q:"Formal reports avoid using:",opts:["The passive voice","Personal pronouns like 'I' and 'we'","Precise statistics and percentages","Technical vocabulary"],ans:1},
+            {q:"What is 'nominalisation'?",opts:["Using personal pronouns","Turning verbs or adjectives into nouns","Making sentences shorter","Adding descriptive adjectives"],ans:1},
+            {q:"'Findings' in a formal report means:",opts:["Personal opinions","Grammatical errors","The specific results of a study","Recommendations for action"],ans:2}
+          ]}
+      ]}
+    ]}
+};
+
+const WEEKLY_PLAN=[
+  {w:"1–2",lv:"A1",f:"Greetings, Introductions, Numbers, Alphabet",ms:"🎯 Introduce yourself in English!"},
+  {w:"3–4",lv:"A1",f:"Family, Colors, Days & Months, Simple Questions",ms:null},
+  {w:"5–6",lv:"A1",f:"Food Vocabulary, Classroom Objects, Describing People",ms:null},
+  {w:"7–8",lv:"A1",f:"Revision Week + A1 Final Assessment",ms:"🏆 A1 Certificate Unlocked!"},
+  {w:"9–10",lv:"A2",f:"Daily Routines, Present Simple, Frequency Adverbs",ms:"🎯 Describe your daily life!"},
+  {w:"11–12",lv:"A2",f:"Shopping, Money, At the Restaurant, Past Simple Intro",ms:null},
+  {w:"13–14",lv:"A2",f:"Weather, Basic Travel, Making Plans, Comparatives",ms:null},
+  {w:"15–16",lv:"A2",f:"Telling the Time, Transportation, Asking for Directions",ms:null},
+  {w:"17–18",lv:"A2",f:"Revision Week + A2 Final Assessment",ms:"🏆 A2 Certificate Unlocked!"},
+  {w:"19–21",lv:"B1",f:"Jobs & Careers, Present Perfect, Expressing Opinions",ms:"🎯 Handle real work conversations!"},
+  {w:"22–24",lv:"B1",f:"Travel Planning, Future Forms, Reported Speech",ms:null},
+  {w:"25–27",lv:"B1",f:"Health & Medicine, Environment, Modals (must/should/might)",ms:null},
+  {w:"28–30",lv:"B1",f:"Revision Week + B1 Final Assessment",ms:"🏆 B1 Certificate Unlocked!"},
+  {w:"31–33",lv:"B2",f:"Complex Opinions, Hedging Language, Academic Writing",ms:"🎯 Express complex ideas confidently!"},
+  {w:"34–36",lv:"B2",f:"Advanced Conditionals, Passive Voice, Formal Reports",ms:null},
+  {w:"37–40",lv:"B2",f:"Advanced Reading, Listening to Native Content, Debate",ms:null},
+  {w:"41–44",lv:"B2",f:"Revision + B2 Final Assessment + Portfolio Review",ms:"🏆 B2 Certificate Unlocked!"},
+];
+
+const BADGES=[
+  {id:"first_lesson",icon:"🌱",name:"First Steps",desc:"Complete your first lesson"},
+  {id:"streak7",icon:"🔥",name:"On Fire",desc:"7-day learning streak"},
+  {id:"quiz_perfect",icon:"⭐",name:"Perfectionist",desc:"Score 100% on a quiz"},
+  {id:"a1_complete",icon:"🥉",name:"A1 Graduate",desc:"Complete all A1 lessons"},
+  {id:"a2_complete",icon:"🥈",name:"A2 Graduate",desc:"Complete all A2 lessons"},
+  {id:"b1_complete",icon:"🥇",name:"B1 Graduate",desc:"Complete all B1 lessons"},
+  {id:"b2_complete",icon:"💎",name:"B2 Master",desc:"Complete the full B2 level"},
+  {id:"vocab_10",icon:"📖",name:"Word Collector",desc:"Learn 10 vocabulary sets"},
+];
+
+const INFO_CARDS=[
+  {title:"🛠️ Recommended Tech Stack",items:["Frontend: React.js + Tailwind CSS","Backend: Node.js + Express.js","Database: PostgreSQL (users & progress)","Authentication: JWT + bcrypt","Audio TTS: ElevenLabs API","AI Chatbot: Claude API (claude-sonnet-4)","File Storage: AWS S3 (PDFs, audio)","Hosting: Vercel (FE) + Railway (BE)"]},
+  {title:"✨ AI & Extra Features",items:["🤖 AI Speaking Practice via Claude API","🔊 Pronunciation engine via Web Speech API","📄 Downloadable PDF worksheet per lesson","🎙️ Voice recording for speaking exercises","🌍 Vocabulary translation (Google API)","📊 Weekly email progress report","🎯 Adaptive quiz difficulty (ML-based)","📱 Progressive Web App (installable)"]},
+  {title:"🗄️ Database Schema (Key Tables)",items:["users: id, name, email, xp, streak, level","progress: user_id, lesson_id, completed_at","quiz_attempts: user_id, lesson_id, score, date","badges: user_id, badge_id, earned_at","vocabulary: user_id, word, next_review (SRS)","streaks: user_id, last_active, count","certificates: user_id, level, issued_at"]},
+  {title:"🎮 Gamification System",items:["XP: 25–75 per lesson, scaled to quiz score","Levels: Seedling → Explorer → Scholar → Master","Daily Streak: consecutive login + lesson","20+ Badges across different achievements","Weekly Leaderboard: top 10 learners","Spaced Repetition (SRS) for vocabulary","Daily 5-min Challenge quiz","Completion certificates per CEFR level"]},
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let state={
+  user:null,
+  xp:0,
+  streak:3,
+  completed:new Set(),
+  earned:new Set(["first_lesson"]),
+  activeLevel:"A1",
+  activeLesson:null,
+  quizAnswers:{},
+  quizSubmitted:false,
+  quizScore:0,
+};
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function totalLessons(){
+  return Object.values(CURRICULUM).reduce((a,lv)=>a+lv.modules.reduce((b,m)=>b+m.lessons.length,0),0);
+}
+function currentLevelLabel(){
+  if(state.xp<200)return"A1 — Beginner";
+  if(state.xp<550)return"A2 — Elementary";
+  if(state.xp<1050)return"B1 — Intermediate";
+  return"B2 — Upper Intermediate";
+}
+function showNotif(msg){
+  const el=document.getElementById('notif');
+  el.textContent=msg;el.style.display='block';
+  setTimeout(()=>el.style.display='none',3000);
+}
+function updateNavStats(){
+  document.getElementById('xp-val').textContent=state.xp;
+  document.getElementById('streak-val').textContent=state.streak;
+  if(state.user)document.getElementById('nav-avatar').textContent=state.user[0].toUpperCase();
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById(v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('nb-'+v);if(nb)nb.classList.add('active');
+  const nav=document.getElementById('nav');
+  nav.style.display=(v==='home'||v==='login')?'none':'flex';
+  if(v==='dashboard')renderDashboard();
+  if(v==='course')renderCourse();
+  if(v==='roadmap')renderRoadmap();
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════
+// LOGIN
+// ══════════════════════════════════════════════
+function doLogin(){
+  const name=document.getElementById('inp-name').value.trim();
+  const email=document.getElementById('inp-email').value.trim();
+  if(!name||!email){showNotif('⚠️ Please fill in all fields');return;}
+  state.user=name;
+  updateNavStats();
+  showView('dashboard');
+  showNotif(`Welcome, ${name}! 👋 Let's start learning!`);
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDashboard(){
+  const total=totalLessons();
+  const done=state.completed.size;
+  const pct=Math.round((done/total)*100);
+  document.getElementById('dash-greeting').textContent=`Welcome back, ${state.user||'Learner'}! 👋`;
+  document.getElementById('dash-level').textContent=currentLevelLabel();
+  document.getElementById('dash-prog').style.width=pct+'%';
+  document.getElementById('dash-prog-lbl').textContent=`${done}/${total} lessons complete`;
+  document.getElementById('dash-prog-pct').textContent=pct+'%';
+  document.getElementById('stat-xp').textContent=state.xp;
+  document.getElementById('stat-streak').textContent=state.streak;
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-badges').textContent=state.earned.size;
+
+  // level progress rows
+  let html='';
+  Object.entries(CURRICULUM).forEach(([lvl,data])=>{
+    const t=data.modules.reduce((a,m)=>a+m.lessons.length,0);
+    const d=data.modules.reduce((a,m)=>a+m.lessons.filter(l=>state.completed.has(l.id)).length,0);
+    const p=Math.round((d/t)*100);
+    html+=`<div class="lv-row" onclick="state.activeLevel='${lvl}';showView('course')">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:700;font-size:14px;color:${data.color}">${lvl} — ${data.label}</span>
+        <span style="font-size:12px;color:#666">${d}/${t}</span>
+      </div>
+      <div class="mini-bar"><div class="mini-bar-inner" style="width:${p}%;background:${data.color}"></div></div>
+    </div>`;
+  });
+  document.getElementById('level-progress-rows').innerHTML=html;
+
+  // badges
+  let bhtml='';
+  BADGES.forEach(b=>{
+    const e=state.earned.has(b.id);
+    bhtml+=`<div class="badge-item ${e?'earned':''}">
+      <div style="font-size:22px">${e?b.icon:'🔒'}</div>
+      <div class="badge-name" style="color:${e?'#fbbf24':'#888'}">${b.name}</div>
+      <div class="badge-desc">${b.desc}</div>
+    </div>`;
+  });
+  document.getElementById('badge-grid').innerHTML=bhtml;
+}
+
+// ══════════════════════════════════════════════
+// COURSE
+// ══════════════════════════════════════════════
+function renderCourse(){
+  const lvl=state.activeLevel;
+  const data=CURRICULUM[lvl];
+
+  // tabs
+  let tabs='';
+  Object.entries(CURRICULUM).forEach(([l,d])=>{
+    tabs+=`<button class="tab-btn" onclick="state.activeLevel='${l}';renderCourse()"
+      style="background:${l===lvl?d.color:'rgba(255,255,255,.06)'};color:${l===lvl?'#000':'#aaa'}">${l} · ${d.label}</button>`;
+  });
+  document.getElementById('level-tabs').innerHTML=tabs;
+
+  // level hero
+  document.getElementById('level-hero-section').innerHTML=`
+    <div class="level-hero" style="background:${data.bg}cc;border:1.5px solid ${data.color}33">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+        <div>
+          <h2 style="font-size:30px;font-weight:900;color:${data.color}">${lvl} — ${data.label}</h2>
+          <p style="color:#bbb;margin-top:8px;max-width:500px;line-height:1.65;font-size:15px">${data.desc}</p>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:22px;font-weight:700;color:${data.color};font-family:'Playfair Display',serif">${data.weeks}</div>
+          <div style="font-size:12px;color:#888;margin-top:4px">Estimated Duration</div>
+        </div>
+      </div>
+    </div>`;
+
+  // modules
+  let mhtml='';
+  data.modules.forEach((mod,mi)=>{
+    let lhtml='';
+    mod.lessons.forEach((les,li)=>{
+      const done=state.completed.has(les.id);
+      lhtml+=`<div class="lesson-card ${done?'done':''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <div class="lesson-num ${done?'done':''}">${done?'✓':li+1}</div>
+          <span class="lesson-xp" style="color:${data.color};background:${data.color}18">+${les.xp} XP</span>
+        </div>
+        <div class="lesson-title">${les.title}</div>
+        <div class="lesson-dur">⏱ ${les.dur}</div>
+        <div class="lesson-btns">
+          <button class="btn-study" style="background:${data.color};color:#000"
+            onclick="openLesson('${lvl}','${mod.id}','${les.id}')">Study</button>
+          <button class="btn-quiz-sm"
+            onclick="openQuiz('${lvl}','${mod.id}','${les.id}')">Quiz</button>
+        </div>
+      </div>`;
+    });
+    mhtml+=`<div class="module-title">
+      <span style="font-size:26px">${mod.icon}</span>
+      <h3>Module ${mi+1}: ${mod.title}</h3>
+    </div>
+    <div class="lessons-grid">${lhtml}</div>`;
+  });
+  document.getElementById('modules-content').innerHTML=mhtml;
+}
+
+function findLesson(lvl,modId,lesId){
+  return CURRICULUM[lvl].modules.find(m=>m.id===modId).lessons.find(l=>l.id===lesId);
+}
+
+// ══════════════════════════════════════════════
+// LESSON
+// ══════════════════════════════════════════════
+function openLesson(lvl,modId,lesId){
+  const les=findLesson(lvl,modId,lesId);
+  const col=CURRICULUM[lvl].color;
+  state.activeLesson={les,lvl};
+
+  let vocabHtml=les.vocab.map(v=>`
+    <div class="vocab-item">
+      <div class="vocab-word">${v.w}</div>
+      <div class="vocab-mean">${v.m}</div>
+    </div>`).join('');
+
+  let gramExHtml=les.grammar.ex.map(e=>`<div class="grammar-ex">→ ${e}</div>`).join('');
+  let exHtml=les.examples.map(e=>`<div class="example-box">"${e}"</div>`).join('');
+
+  document.getElementById('lesson-content').innerHTML=`
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden">
+      <div class="lesson-header">
+        <div style="font-size:11px;color:${col};letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px">📖 Lesson · ${lvl}</div>
+        <h1 style="font-size:26px;font-weight:900">${les.title}</h1>
+        <div style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <span style="font-size:13px;color:#aaa">⏱ ${les.dur}</span>
+          <span style="font-size:13px;color:${col};background:${col}15;padding:4px 12px;border-radius:20px;font-weight:700">+${les.xp} XP</span>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <!-- Explanation -->
+        <div style="margin-bottom:28px">
+          <div class="section-title"><span>💡</span> Explanation</div>
+          <p style="color:#ccc;line-height:1.8;font-size:15px">${les.explanation}</p>
+          <div style="margin-top:14px">${exHtml}</div>
+        </div>
+
+        <!-- Grammar -->
+        <div style="margin-bottom:28px">
+          <div class="section-title"><span>📐</span> Grammar Rule</div>
+          <div class="grammar-box">${les.grammar.rule}</div>
+          ${gramExHtml}
+        </div>
+
+        <!-- Vocabulary -->
+        <div style="margin-bottom:28px">
+          <div class="section-title"><span>📖</span> Vocabulary</div>
+          <div class="vocab-grid">${vocabHtml}</div>
+        </div>
+
+        <!-- Skills -->
+        <div style="margin-bottom:28px">
+          <div class="section-title"><span>🎯</span> Practice Skills</div>
+          <div class="skill-grid">
+            <div class="skill-box"><div class="skill-icon">🎧</div><div class="skill-title">Listening</div><div class="skill-text">${les.listening}</div></div>
+            <div class="skill-box"><div class="skill-icon">🗣️</div><div class="skill-title">Speaking</div><div class="skill-text">${les.speaking}</div></div>
+            <div class="skill-box" style="grid-column:1/-1"><div class="skill-icon">✍️</div><div class="skill-title">Writing Task</div><div class="skill-text">${les.writing}</div></div>
+          </div>
+        </div>
+
+        <div class="lesson-cta">
+          <button class="btn-take-quiz" onclick="openQuiz('${lvl}','${modId}','${lesId}')">Take Quiz →</button>
+          <button class="btn-mark" onclick="markDone('${les.id}','${lvl}')">✓ Mark Complete</button>
+        </div>
+      </div>
+    </div>`;
+  showView('lesson');
+}
+
+function markDone(lesId,lvl){
+  state.completed.add(lesId);
+  state.xp+=15;
+  updateNavStats();
+  showNotif('Lesson marked complete! Keep going 💪');
+  showView('course');
+}
+
+// ══════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════
+function openQuiz(lvl,modId,lesId){
+  const les=findLesson(lvl,modId,lesId);
+  state.activeLesson={les,lvl,modId,lesId};
+  state.quizAnswers={};
+  state.quizSubmitted=false;
+
+  document.getElementById('quiz-title').textContent=les.title;
+  document.getElementById('quiz-meta').textContent=`${les.quiz.length} questions · +${les.xp} XP available`;
+  renderQuizBody();
+  showView('quiz');
+}
+
+function renderQuizBody(){
+  const les=state.activeLesson.les;
+  const lvl=state.activeLesson.lvl;
+  const col=CURRICULUM[lvl].color;
+  const answered=Object.keys(state.quizAnswers).length;
+
+  if(!state.quizSubmitted){
+    let html='';
+    les.quiz.forEach((q,qi)=>{
+      html+=`<div class="q-block">
+        <div class="q-text"><span class="q-num">Q${qi+1}.</span> ${q.q}</div>
+        <div class="options-grid">`;
+      q.opts.forEach((opt,oi)=>{
+        const sel=state.quizAnswers[qi]===oi;
+        html+=`<button class="opt-btn ${sel?'selected':''}" onclick="selectOpt(${qi},${oi})">
+          <span class="opt-letter">${['A','B','C','D'][oi]}.</span>${opt}
+        </button>`;
+      });
+      html+=`</div></div>`;
+    });
+    html+=`<button class="btn-submit" ${answered<les.quiz.length?'disabled':''} onclick="submitQuiz()">
+      Submit Quiz (${answered}/${les.quiz.length} answered)
+    </button>`;
+    document.getElementById('quiz-body').innerHTML=html;
+  } else {
+    // results
+    const pct=state.quizScore;
+    const emoji=pct===100?'🏆':pct>=75?'🌟':pct>=50?'👍':'📚';
+    const msg=pct===100?'Perfect score! Outstanding work! ⭐':pct>=75?'Great job! Keep studying!':pct>=50?'Good effort! Review the lesson once more.':'Keep going! Re-read the lesson carefully.';
+    const col2=pct>=75?'var(--green)':'var(--gold)';
+
+    let reviews='';
+    les.quiz.forEach((q,qi)=>{
+      const ua=state.quizAnswers[qi];
+      const ok=q.ans===ua;
+      reviews+=`<div class="review-item ${ok?'correct':'wrong'}">
+        <div class="review-q">${q.q}</div>
+        <div class="review-ans" style="color:${ok?'var(--green)':'#f87171'}">
+          ${ok?'✓ Correct: ':'✗ Your answer: '}${q.opts[ua??0]}
+        </div>
+        ${!ok?`<div class="review-ans" style="color:var(--green);margin-top:3px">✓ Correct answer: ${q.opts[q.ans]}</div>`:''}
+      </div>`;
+    });
+
+    document.getElementById('quiz-body').innerHTML=`
+      <div class="result-center">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-pct" style="color:${col2}">${pct}%</div>
+        <div class="result-msg">${msg}</div>
+      </div>
+      <div class="review-list">${reviews}</div>
+      <div class="quiz-footer">
+        <button class="btn-retry" onclick="retryQuiz()">Try Again</button>
+        <button class="btn-back-courses" onclick="showView('course')">Back to Courses →</button>
+      </div>`;
+  }
+}
+
+function selectOpt(qi,oi){
+  if(state.quizSubmitted)return;
+  state.quizAnswers[qi]=oi;
+  renderQuizBody();
+}
+
+function submitQuiz(){
+  const les=state.activeLesson.les;
+  const lvl=state.activeLesson.lvl;
+  let correct=0;
+  les.quiz.forEach((q,qi)=>{if(state.quizAnswers[qi]===q.ans)correct++;});
+  const pct=Math.round((correct/les.quiz.length)*100);
+  state.quizScore=pct;
+  state.quizSubmitted=true;
+  const gained=Math.round(les.xp*(pct/100));
+  state.xp+=gained;
+  state.completed.add(les.id);
+  if(pct===100)state.earned.add('quiz_perfect');
+  updateNavStats();
+  showNotif(`Quiz done! +${gained} XP earned 🎉`);
+  renderQuizBody();
+}
+
+function retryQuiz(){
+  state.quizAnswers={};
+  state.quizSubmitted=false;
+  renderQuizBody();
+}
+
+// ══════════════════════════════════════════════
+// ROADMAP
+// ══════════════════════════════════════════════
+function renderRoadmap(){
+  let rows='';
+  WEEKLY_PLAN.forEach(item=>{
+    const d=CURRICULUM[item.lv];
+    rows+=`<div class="rm-row">
+      <div class="rm-week">Week ${item.w}</div>
+      <div class="rm-dot" style="background:${item.ms?d.color:'rgba(255,255,255,.1)'};border-color:${d.color}"></div>
+      <div class="rm-card ${item.ms?'milestone':''}" style="${item.ms?`border-color:${d.color}44`:''}">
+        <div class="rm-tags">
+          <span class="rm-lvl" style="color:${d.color};background:${d.color}18">${item.lv}</span>
+          <span class="rm-focus">${item.f}</span>
+        </div>
+        ${item.ms?`<div class="rm-milestone" style="color:${d.color};background:${d.color}15">${item.ms}</div>`:''}
+      </div>
+    </div>`;
+  });
+  document.getElementById('roadmap-rows').innerHTML=rows;
+
+  let ic='';
+  INFO_CARDS.forEach(card=>{
+    const items=card.items.map(i=>`<div class="info-list-item"><span class="info-bullet">•</span><span class="info-text">${i}</span></div>`).join('');
+    ic+=`<div class="info-card"><h3>${card.title}</h3>${items}</div>`;
+  });
+  document.getElementById('info-cards').innerHTML=ic;
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+showView('home');
+</script>
+</body>
+</html>
